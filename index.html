@@ -1,445 +1,1235 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Beyza ❤️</title>
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    background: #16091f;
-    color: white;
-    font-family: Georgia, serif;
-    overflow-x: hidden;
-}
-
-/* Arka plan */
-
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background:
-    radial-gradient(circle at top, #702c83, #16091f 75%);
-    z-index: -2;
-}
-
-#particles {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: -1;
-}
-
-/* Menü */
-
-header {
-    position: fixed;
-    top: 15px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 92%;
-    max-width: 1200px;
-    padding: 17px 25px;
-    border: 1px solid #ff8bdc77;
-    border-radius: 50px;
-    background: #1c0b2bd9;
-    backdrop-filter: blur(15px);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    z-index: 10;
-}
-
-.logo {
-    color: #ff9cde;
-    font-size: 27px;
-    text-decoration: none;
-}
-
-nav {
-    display: flex;
-    gap: 25px;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    transition: .3s;
-}
-
-nav a:hover {
-    color: #ff8bdc;
-    text-shadow: 0 0 15px pink;
-}
-
-/* Ana ekran */
-
-.hero {
-    min-height: 100vh;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 40px;
-    max-width: 1250px;
-    margin: auto;
-    padding: 120px 30px 60px;
-}
-
-h1 {
-    font-size: clamp(65px, 10vw, 120px);
-    color: #ff9cde;
-    text-shadow: 0 0 25px #ff45bc;
-    animation: glow 3s infinite alternate;
-}
-
-@keyframes glow {
-    from { text-shadow: 0 0 15px #ff45bc; }
-    to { text-shadow: 0 0 55px #ff45bc; }
-}
-
-.hero h2 {
-    color: #e8baff;
-    margin: 15px 0;
-    font-size: 28px;
-    font-weight: normal;
-}
-
-.hero p {
-    line-height: 1.9;
-    color: #ead8f5;
-    font-size: 18px;
-}
-
-button {
-    margin-top: 25px;
-    padding: 15px 28px;
-    border: 1px solid pink;
-    border-radius: 40px;
-    background: linear-gradient(120deg, #a83cba, #fa69bd);
-    color: white;
-    cursor: pointer;
-    font-size: 15px;
-    transition: .3s;
-}
-
-button:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 0 30px #ff68ce;
-}
-
-/* Anime görseli */
-
-.image-box {
-    position: relative;
-}
-
-.image-box img {
-    width: 100%;
-    border-radius: 25px;
-    border: 2px solid #ff9cde;
-    box-shadow: 0 0 35px #ff5bc6,
-                0 0 80px #9e58ff;
-    animation: floating 4s ease-in-out infinite;
-}
-
-@keyframes floating {
-    50% { transform: translateY(-12px); }
-}
-
-/* Bölümler */
-
-section {
-    max-width: 950px;
-    margin: auto;
-    padding: 100px 25px;
-    text-align: center;
-}
-
-.title {
-    font-size: 45px;
-    color: #ffb4e7;
-    margin-bottom: 25px;
-    text-shadow: 0 0 20px #ed62d1;
-}
-
-.card {
-    background: #ffffff0c;
-    border: 1px solid #ff9cde55;
-    border-radius: 25px;
-    padding: 40px;
-    text-align: left;
-    backdrop-filter: blur(12px);
-    box-shadow: 0 0 35px #b04bce22;
-}
-
-.letter {
-    font-size: 19px;
-    line-height: 2;
-    color: #ffeafa;
-    white-space: pre-line;
-}
-
-.letter strong {
-    color: #ff9cde;
-}
-
-/* Mesajlar */
-
-.message {
-    margin-top: 25px;
-    min-height: 60px;
-    font-size: 20px;
-    color: #ffb4e7;
-}
-
-/* Kalpler */
-
-.heart {
-    position: fixed;
-    bottom: -30px;
-    color: #ff83d5;
-    font-size: 25px;
-    animation: rise 12s linear infinite;
-    pointer-events: none;
-    z-index: -1;
-}
-
-@keyframes rise {
-    0% {
-        transform: translateY(0) rotate(0);
-        opacity: 0;
-    }
-    15% { opacity: 1; }
-    100% {
-        transform: translateY(-110vh) rotate(360deg);
-        opacity: 0;
-    }
-}
-
-footer {
-    text-align: center;
-    padding: 50px 15px;
-    color: #ffb4e7;
-}
-
-/* Telefon uyumluluğu */
-
-@media(max-width: 800px) {
-    .hero {
-        grid-template-columns: 1fr;
-        text-align: center;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>70 Dilde Çok Güzelsin — 3D</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    nav {
-        gap: 10px;
-        font-size: 12px;
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: #000000;
+      color: #ff3344;
+      overflow: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      user-select: none;
     }
 
-    header {
-        padding: 15px;
+    #webgl-container {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: #000000;
     }
 
-    .card {
-        padding: 25px;
+    #webgl-container canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
     }
 
-    .title {
-        font-size: 34px;
+    .pill-btn {
+      background: rgba(255, 45, 65, 0.16);
+      border: 1px solid rgba(255, 45, 65, 0.45);
+      color: #ff7a88;
+      border-radius: 9999px;
+      padding: 8px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: transform 0.15s ease, background-color 0.2s ease;
     }
-}
-</style>
+
+    .pill-btn:active {
+      transform: scale(0.95);
+      background: rgba(255, 45, 65, 0.3);
+    }
+
+    /* Always-visible audio controls: independent of Tailwind/CDN loading. */
+    #music-controls {
+      position: fixed !important;
+      top: max(14px, env(safe-area-inset-top)) !important;
+      right: max(14px, env(safe-area-inset-right)) !important;
+      z-index: 2147483647 !important;
+      display: flex !important;
+      gap: 8px !important;
+      align-items: center !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      pointer-events: auto !important;
+    }
+
+    #music-controls .pill-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      min-height: 42px !important;
+      background: rgba(30, 8, 15, 0.94) !important;
+      border: 1px solid #ff7a88 !important;
+      color: #ffffff !important;
+      padding: 10px 15px !important;
+      font-size: 13px !important;
+      font-weight: 700 !important;
+      box-shadow: 0 2px 18px rgba(0,0,0,.55) !important;
+    }
+
+    #status-toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(18, 12, 16, 0.88);
+      border: 1px solid rgba(255, 77, 109, 0.45);
+      color: #ffd6e0;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 40;
+      backdrop-filter: blur(8px);
+      text-align: center;
+      max-width: 88vw;
+    }
+
+    #status-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
 </head>
+<body class="bg-black text-[#ff3344]">
+  <!-- Fullscreen 3D WebGL Viewport -->
+  <div id="webgl-container"></div>
 
-<body>
+  <!-- Background Audio & Hidden Media File Picker -->
+  <audio id="bg-audio" src="kokina-muzik.mp3" loop preload="auto" playsinline></audio>
+  <input id="media-picker" type="file" accept="audio/*,video/*" class="hidden" />
 
-<div id="particles"></div>
+  <!-- Top-Right Pill Controls -->
+  <div id="music-controls">
+    <button id="pick-btn" class="pill-btn" type="button">♪ Müzik Seç</button>
+    <button id="music-toggle" class="pill-btn" type="button" aria-label="Müziği başlat">▶ Müziği Başlat</button>
+  </div>
 
-<header>
-    <a class="logo" href="#">Beyza ♡</a>
+  <!-- Non-Intrusive Status Toast -->
+  <div id="status-toast"></div>
 
-    <nav>
-        <a href="#home">Ana Sayfa</a>
-        <a href="#mektup">Özür Dilerim</a>
-        <a href="#kalbim">Kalbimden</a>
-        <a href="#mesaj">Mesajlar</a>
-    </nav>
-</header>
+  <script>
+    (function () {
+      "use strict";
 
-<!-- ANA SAYFA -->
+      // 73 short multilingual romantic expressions for dense, overlap-free heart packing
+      const SHORT_PHRASES = [
+        "Çok güzelsin",
+        "You're gorgeous",
+        "So pretty",
+        "My love",
+        "Te amo",
+        "Je t'aime",
+        "Sei bella",
+        "Hermosa",
+        "Belle",
+        "Schön",
+        "Linda",
+        "Красивая",
+        "جميلة",
+        "美しい",
+        "漂亮",
+        "美麗",
+        "예쁘다",
+        "सुंदर",
+        "সুন্দর",
+        "خوبصورت",
+        "Mooi",
+        "Vacker",
+        "Vakker",
+        "Smuk",
+        "Kaunis",
+        "Piękna",
+        "Krásná",
+        "Szép vagy",
+        "Frumoasă",
+        "Красива",
+        "Lepa si",
+        "Lijepa",
+        "Skaista",
+        "Graži",
+        "Ilus",
+        "Álainn",
+        "Prydferth",
+        "Cantik",
+        "Rất đẹp",
+        "สวยมาก",
+        "Maganda",
+        "Mzuri",
+        "יפה",
+        "زیبا",
+        "ლამაზი",
+        "Գեղեցիկ",
+        "Gözəlsən",
+        "Әдемі",
+        "Сулуу",
+        "Chiroyli",
+        "Owadan",
+        "Хөөрхөн",
+        "அழகு",
+        "అందం",
+        "ಸುಂದರ",
+        "സുന്ദരി",
+        "સુંદર",
+        "ਸੁੰਦਰ",
+        "ලස්සනයි",
+        "ស្អាត",
+        "ງາມ",
+        "လှတယ်",
+        "राम्री",
+        "Polita",
+        "Lẹwa",
+        "Mma",
+        "Kyawawa",
+        "Muhle",
+        "Nani",
+        "Bonita",
+        "Chérie",
+        "Amore",
+        "Canım"
+      ];
 
-<div class="hero" id="home">
+      const container = document.getElementById("webgl-container");
+      const audioEl = document.getElementById("bg-audio");
+      const musicBtn = document.getElementById("music-toggle");
+      const pickBtn = document.getElementById("pick-btn");
+      const mediaPicker = document.getElementById("media-picker");
+      const toastEl = document.getElementById("status-toast");
 
-    <div>
-        <h1>BEYZA</h1>
+      // Audio state
+      let musicEnabled = false;
+      let usingCustomAudio = false;
+      let synthTimer = null;
+      let audioCtx = null;
+      let toastTimer = null;
 
-        <h2>Kalbimin En Güzel Hikâyesi ♡</h2>
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove("show");
+        }, 2600);
+      }
 
-        <p>
-            Bu sayfayı sana kalbimdeki bütün
-            güzellikleri anlatmak için hazırladım.
-            Çünkü bazı insanlar bir kez hayatına
-            girer ve kalbinde özel bir yer edinir.
-        </p>
+      // Offscreen canvas for accurate text measurement
+      const measureCanvas = document.createElement("canvas");
+      const measureCtx = measureCanvas.getContext("2d");
 
-        <button onclick="git('mektup')">
-            Sana söylemek istediklerim ❤️
-        </button>
-    </div>
+      // Three.js Core Setup
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x000000);
+      scene.fog = new THREE.FogExp2(0x000000, 0.016);
 
-    <div class="image-box">
-        <img src="couple.png" alt="Beyza ve Botan anime çift">
-    </div>
+      const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 140);
+      const baseCamPos = new THREE.Vector3(0, 0, 26);
+      camera.position.copy(baseCamPos);
 
-</div>
+      const renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        powerPreference: "high-performance"
+      });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.22;
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      container.appendChild(renderer.domElement);
 
-<!-- ÖZÜR MEKTUBU -->
+      // Studio Physically-Based Lighting Setup
+      const ambientLight = new THREE.AmbientLight(0x281820, 0.85);
+      scene.add(ambientLight);
 
-<section id="mektup">
+      const hemiLight = new THREE.HemisphereLight(0xffdce5, 0x0b1f12, 0.9);
+      scene.add(hemiLight);
 
-    <h2 class="title">Sana Bir Mektubum Var 💌</h2>
+      // Warm key light for crisp clearcoat highlights on kokina berries and ribbon
+      const keyLight = new THREE.DirectionalLight(0xfff5f0, 2.3);
+      keyLight.position.set(8, 12, 16);
+      scene.add(keyLight);
 
-    <div class="card">
+      // Crimson rim light for dramatic 3D edge separation
+      const rimLight = new THREE.PointLight(0xff1e42, 3.2, 45);
+      rimLight.position.set(-10, 6, -8);
+      scene.add(rimLight);
 
-        <div class="letter">
-Beyza...
+      // Emerald fill light from below-right to illuminate ruscus foliage depth
+      const fillLight = new THREE.PointLight(0x36c75a, 1.4, 40);
+      fillLight.position.set(9, -8, 10);
+      scene.add(fillLight);
 
-Seni kırdığımı biliyorum.
-Söylediklerimin ve yaptıklarımın seni ne kadar
-üzdüğünü şimdi daha iyi anlıyorum.
+      // Subtle interactive camera tilt on pointer drag / touch
+      let userYaw = 0;
+      let userPitch = 0;
+      let targetYaw = 0;
+      let targetPitch = 0;
+      let isDragging = false;
+      let prevPointer = { x: 0, y: 0 };
 
-Keşke bazı anlarda durup düşünseydim.
-Keşke seni daha dikkatli dinleseydim.
-Keşke kalbini kırmasaydım.
+      window.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("button")) return;
+        isDragging = true;
+        prevPointer.x = e.clientX;
+        prevPointer.y = e.clientY;
+      });
 
-Özür dilerim Beyza.
+      window.addEventListener("pointermove", (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - prevPointer.x;
+        const dy = e.clientY - prevPointer.y;
+        prevPointer.x = e.clientX;
+        prevPointer.y = e.clientY;
+        targetYaw = Math.max(-0.55, Math.min(0.55, targetYaw + dx * 0.004));
+        targetPitch = Math.max(-0.35, Math.min(0.35, targetPitch + dy * 0.004));
+      });
 
-Senden hemen her şeyi unutmanı beklemiyorum.
-Kızgın olmanı da anlıyorum.
-Sadece hissettiklerimi bilmeni istiyorum.
+      window.addEventListener("pointerup", () => {
+        isDragging = false;
+      });
 
-Sen benim için çok değerlisin.
-Birlikte yaşadığımız güzel anılar benim için
-her zaman özel kalacak.
+      // =========================================================================
+      // 1. TRUE 3D FALLING WHITE DAISIES WITH GOLDEN CENTERS
+      // =========================================================================
+      const daisyGroup = new THREE.Group();
+      scene.add(daisyGroup);
 
-Sana baskı yapmak için değil,
-kalbimden geçenleri anlatmak için
-bu sayfayı hazırladım.
+      const daisies = [];
+      const petalGeo = new THREE.SphereGeometry(0.18, 12, 10);
+      petalGeo.scale(0.52, 1.9, 0.22);
+      petalGeo.translate(0, 0.28, 0);
 
-<strong>İyi ki hayatıma dokundun Beyza. ❤️</strong>
+      const petalMat = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        roughness: 0.35,
+        metalness: 0.04,
+        emissive: 0x222226,
+        emissiveIntensity: 0.35
+      });
 
-— Botan
-        </div>
+      const centerGeo = new THREE.SphereGeometry(0.16, 14, 12);
+      centerGeo.scale(1, 1, 0.55);
+      const centerMat = new THREE.MeshStandardMaterial({
+        color: 0xffc824,
+        roughness: 0.42,
+        metalness: 0.08,
+        emissive: 0x664400,
+        emissiveIntensity: 0.45
+      });
 
-    </div>
+      function createDaisyMesh3D() {
+        const flower = new THREE.Group();
+        const petalCount = 11;
+        for (let i = 0; i < petalCount; i++) {
+          const p = new THREE.Mesh(petalGeo, petalMat);
+          const angle = (i / petalCount) * Math.PI * 2;
+          p.rotation.z = angle;
+          p.rotation.x = 0.14; // slight realistic cup curvature
+          flower.add(p);
+        }
+        const core = new THREE.Mesh(centerGeo, centerMat);
+        core.position.z = 0.03;
+        flower.add(core);
+        return flower;
+      }
 
-</section>
+      function initDaisies3D() {
+        while (daisyGroup.children.length > 0) {
+          daisyGroup.remove(daisyGroup.children[0]);
+        }
+        daisies.length = 0;
 
-<!-- KALBİMDEN -->
+        const count = 44;
+        for (let i = 0; i < count; i++) {
+          const mesh = createDaisyMesh3D();
+          const zDepth = -16 + Math.random() * 20; // behind & around the heart plane
+          const side = Math.random() < 0.5 ? -1 : 1;
+          const xSpread = side * (4.5 + Math.random() * 14);
+          const yStart = -16 + Math.random() * 32;
+          const scale = 0.55 + Math.random() * 0.65;
 
-<section id="kalbim">
+          mesh.position.set(xSpread, yStart, zDepth);
+          mesh.scale.setScalar(scale);
+          mesh.rotation.set(
+            Math.random() * Math.PI,
+            Math.random() * Math.PI,
+            Math.random() * Math.PI
+          );
 
-    <h2 class="title">Sana Dair Her Şey 🌸</h2>
+          daisyGroup.add(mesh);
+          daisies.push({
+            mesh,
+            baseX: xSpread,
+            fallSpeed: 1.35 + Math.random() * 1.45,
+            swayAmp: 0.45 + Math.random() * 0.75,
+            swayFreq: 0.8 + Math.random() * 1.1,
+            phase: Math.random() * Math.PI * 2,
+            rotSpeed: new THREE.Vector3(
+              (Math.random() - 0.5) * 1.4,
+              (Math.random() - 0.5) * 1.6,
+              (Math.random() - 0.5) * 1.2
+            )
+          });
+        }
+      }
 
-    <p>
-        Bazen kelimeler yetmez ama yine de
-        insan anlatmak ister.
-    </p>
+      function updateDaisies3D(elapsed, dt) {
+        for (let i = 0; i < daisies.length; i++) {
+          const d = daisies[i];
+          d.mesh.position.y -= d.fallSpeed * dt;
+          d.mesh.position.x = d.baseX + Math.sin(elapsed * d.swayFreq + d.phase) * d.swayAmp;
+          d.mesh.rotation.x += d.rotSpeed.x * dt;
+          d.mesh.rotation.y += d.rotSpeed.y * dt;
+          d.mesh.rotation.z += d.rotSpeed.z * dt;
 
-    <br>
+          if (d.mesh.position.y < -16.5) {
+            d.mesh.position.y = 16.5 + Math.random() * 3;
+            const side = Math.random() < 0.5 ? -1 : 1;
+            d.baseX = side * (4.5 + Math.random() * 14);
+          }
+        }
+      }
 
-    <h2>🌷 Varlığın benim için özel.</h2>
-    <br>
-    <h2>✨ Gülüşün en güzel anılarımdan.</h2>
-    <br>
-    <h2>💗 Sana verdiğim değer gerçek.</h2>
+      // =========================================================================
+      // 2. DENSE 30-ROW ZERO-GAP MULTILINGUAL 3D HEART
+      // =========================================================================
+      const heartGroup = new THREE.Group();
+      scene.add(heartGroup);
 
-</section>
+      let heartItems = [];
+      const textureCache = new Map();
 
-<!-- SÜRPRİZ MESAJ -->
+      function getPhraseTexture(text, colorHex) {
+        const key = text + "|" + colorHex;
+        if (textureCache.has(key)) return textureCache.get(key);
 
-<section id="mesaj">
+        const c = document.createElement("canvas");
+        const cx = c.getContext("2d");
+        const fontPx = 56;
+        cx.font = `700 ${fontPx}px 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+        const metrics = cx.measureText(text);
+        const pad = 22;
+        c.width = Math.ceil(metrics.width + pad * 2);
+        c.height = Math.ceil(fontPx * 1.55);
 
-    <h2 class="title">Sana Küçük Bir Sürprizim Var</h2>
+        cx.font = `700 ${fontPx}px 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+        cx.textAlign = "center";
+        cx.textBaseline = "middle";
+        cx.shadowColor = "rgba(255, 30, 55, 0.85)";
+        cx.shadowBlur = 14;
+        cx.fillStyle = colorHex;
+        cx.fillText(text, c.width / 2, c.height / 2);
 
-    <button onclick="mesajGoster()">
-        Kalbime Dokun ❤️
-    </button>
+        const tex = new THREE.CanvasTexture(c);
+        tex.encoding = THREE.sRGBEncoding;
+        tex.minFilter = THREE.LinearFilter;
+        tex.magFilter = THREE.LinearFilter;
+        const entry = { tex, aspect: c.width / c.height };
+        textureCache.set(key, entry);
+        return entry;
+      }
 
-    <div class="message" id="message">
-        Burada sana özel mesajlar var...
-    </div>
+      function heartPoint(t) {
+        const x = 16 * Math.pow(Math.sin(t), 3);
+        const y = -(
+          13 * Math.cos(t) -
+          5 * Math.cos(2 * t) -
+          2 * Math.cos(3 * t) -
+          Math.cos(4 * t)
+        );
+        return { x, y };
+      }
 
-</section>
+      function getHeartSpansAtY(ny, scale) {
+        const xs = [];
+        const steps = 1600;
+        for (let i = 0; i < steps; i++) {
+          const t1 = (i / steps) * Math.PI * 2;
+          const t2 = ((i + 1) / steps) * Math.PI * 2;
+          const p1 = heartPoint(t1);
+          const p2 = heartPoint(t2);
+          const y1 = p1.y * scale;
+          const y2 = p2.y * scale;
+          if ((y1 <= ny && y2 >= ny) || (y2 <= ny && y1 >= ny)) {
+            const ratio = y2 === y1 ? 0 : (ny - y1) / (y2 - y1);
+            xs.push((p1.x + ratio * (p2.x - p1.x)) * scale);
+          }
+        }
+        xs.sort((a, b) => a - b);
 
-<footer>
-    BEYZA İÇİN BOTAN'IN KALBİNDEN HAZIRLANDI ♡
-</footer>
+        const dedup = [];
+        for (const x of xs) {
+          if (dedup.length === 0 || Math.abs(x - dedup[dedup.length - 1]) > 0.01) {
+            dedup.push(x);
+          }
+        }
 
-<script>
+        const spans = [];
+        for (let i = 0; i + 1 < dedup.length; i += 2) {
+          spans.push([dedup[i], dedup[i + 1]]);
+        }
+        return spans;
+      }
 
-// Sayfa kaydırma
+      function buildDense3DHeart() {
+        while (heartGroup.children.length > 0) {
+          const child = heartGroup.children[0];
+          if (child.geometry) child.geometry.dispose();
+          if (child.material) child.material.dispose();
+          heartGroup.remove(child);
+        }
+        heartItems = [];
 
-function git(id) {
-    document.getElementById(id)
-    .scrollIntoView({behavior:"smooth"});
-}
+        // Compute visible world dimensions at z = 0
+        const vFov = THREE.MathUtils.degToRad(camera.fov);
+        const visHeight = 2 * Math.tan(vFov / 2) * baseCamPos.z;
+        const visWidth = visHeight * camera.aspect;
 
-// Uçuşan kalpler
+        const maxHeartW = Math.min(visWidth * 0.92, visHeight * 0.72);
+        const scale = maxHeartW / 32;
+        const cyOffset = -scale * 2.1; // Three.js Y is +up
 
-function kalpOlustur() {
+        const rowCount = 30;
+        const yTop = -11.5 * scale;
+        const yBottom = 15.9 * scale;
+        const rowStep = (yBottom - yTop) / (rowCount - 1);
 
-    const kalp = document.createElement("div");
+        const planeHeight = rowStep * 0.92;
+        const minGap = planeHeight * 0.24;
 
-    kalp.className = "heart";
+        const colors = [
+          "#ff2438",
+          "#ff384b",
+          "#ff4d5e",
+          "#ff2e42",
+          "#ff6171"
+        ];
 
-    kalp.innerHTML = ["♡","♥","💗","✧"][Math.floor(Math.random()*4)];
+        measureCtx.font = `700 56px 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+        const pxToWorld = planeHeight / (56 * 1.55);
 
-    kalp.style.left = Math.random()*100 + "vw";
+        const rawRows = [];
+        let phraseCursor = 0;
 
-    kalp.style.animationDuration =
-    (8 + Math.random()*8) + "s";
+        for (let r = 0; r < rowCount; r++) {
+          const ny = yTop + r * rowStep;
+          const spans = getHeartSpansAtY(ny, scale);
 
-    document.body.appendChild(kalp);
+          for (const [xL, xR] of spans) {
+            const spanW = xR - xL;
+            if (spanW < planeHeight * 1.2) continue;
 
-    setTimeout(() => kalp.remove(),16000);
-}
+            const chosen = [];
+            let totalTextW = 0;
 
-setInterval(kalpOlustur,500);
+            for (let attempt = 0; attempt < 35; attempt++) {
+              const candidateText = SHORT_PHRASES[phraseCursor % SHORT_PHRASES.length];
+              const w = (measureCtx.measureText(candidateText).width + 10) * pxToWorld;
+              const nextTotal = chosen.length === 0 ? w : totalTextW + minGap + w;
 
-// Sürpriz mesajlar
+              if (nextTotal <= spanW) {
+                chosen.push({ text: candidateText, w });
+                totalTextW = nextTotal;
+                phraseCursor++;
+              } else {
+                let foundShort = false;
+                for (let s = 1; s < SHORT_PHRASES.length; s++) {
+                  const altIdx = (phraseCursor + s) % SHORT_PHRASES.length;
+                  const altText = SHORT_PHRASES[altIdx];
+                  const altW = (measureCtx.measureText(altText).width + 10) * pxToWorld;
+                  const altNext = chosen.length === 0 ? altW : totalTextW + minGap + altW;
+                  if (altNext <= spanW) {
+                    chosen.push({ text: altText, w: altW });
+                    totalTextW = altNext;
+                    phraseCursor = altIdx + 1;
+                    foundShort = true;
+                    break;
+                  }
+                }
+                if (!foundShort) break;
+              }
+            }
 
-const mesajlar = [
-    "Seni kırdığım için gerçekten üzgünüm Beyza. ❤️",
-    "Güzel anılarımız benim için çok kıymetli.",
-    "Seni dinlemeyi ve anlamayı öğrenmek istiyorum.",
-    "Sana verdiğim değeri davranışlarımla göstermek istiyorum.",
-    "İyi ki varsın Beyza. 💗",
-    "Bu sayfadaki bütün kalpler sana..."
-];
+            if (chosen.length === 0) continue;
 
-let sayac = 0;
+            const wordsWidthSum = chosen.reduce((acc, item) => acc + item.w, 0);
+            let cursorX;
+            let stepGap;
 
-function mesajGoster() {
+            if (chosen.length === 1) {
+              cursorX = (xL + xR) / 2 - chosen[0].w / 2;
+              stepGap = 0;
+            } else {
+              const freeSpace = spanW - wordsWidthSum;
+              const maxAllowedGap = planeHeight * 0.72;
+              stepGap = Math.min(maxAllowedGap, freeSpace / (chosen.length - 1));
+              const usedSpan = wordsWidthSum + stepGap * (chosen.length - 1);
+              cursorX = (xL + xR) / 2 - usedSpan / 2;
+            }
 
-    document.getElementById("message").innerHTML =
-    mesajlar[sayac % mesajlar.length];
+            for (let i = 0; i < chosen.length; i++) {
+              const item = chosen[i];
+              const itemCx = cursorX + item.w / 2;
+              const isEdge = i === 0 || i === chosen.length - 1;
+              const colorHex = isEdge ? "#ff2438" : colors[(r + i) % colors.length];
+              const { tex, aspect } = getPhraseTexture(item.text, colorHex);
 
-    sayac++;
-}
+              const pH = planeHeight * 1.15;
+              const pW = pH * aspect;
+              const geo = new THREE.PlaneGeometry(pW, pH);
+              const mat = new THREE.MeshBasicMaterial({
+                map: tex,
+                transparent: true,
+                opacity: 0,
+                depthWrite: false,
+                side: THREE.DoubleSide
+              });
 
-</script>
+              const mesh = new THREE.Mesh(geo, mat);
+              // Subtle 3D relief: outer edges sit slightly forward in Z
+              const baseZ = isEdge ? 0.18 : (Math.random() - 0.5) * 0.22;
+              const baseY = -ny + cyOffset;
+              mesh.position.set(itemCx, baseY, baseZ);
 
+              rawRows.push({
+                mesh,
+                mat,
+                basePos: new THREE.Vector3(itemCx, baseY, baseZ),
+                isEdge,
+                alpha: 0,
+                recedeDelay: Math.random() * 0.45,
+                recedeZ: -26 - Math.random() * 18
+              });
+
+              cursorX += item.w + stepGap;
+            }
+          }
+        }
+
+        const edgeItems = rawRows.filter((it) => it.isEdge);
+        const innerItems = rawRows.filter((it) => !it.isEdge);
+        heartItems = [...edgeItems, ...innerItems];
+
+        for (let i = 0; i < heartItems.length; i++) {
+          heartGroup.add(heartItems[i].mesh);
+        }
+
+        visibleCount = 1;
+        if (heartItems[0]) {
+          heartItems[0].alpha = 1;
+          heartItems[0].mat.opacity = 1;
+        }
+      }
+
+      // =========================================================================
+      // 3. HYPER-REALISTIC 3D KOKINA BOUQUET FINALE (THREE.JS PBR)
+      // =========================================================================
+      const kokinaRoot = new THREE.Group();
+      kokinaRoot.visible = false;
+      scene.add(kokinaRoot);
+
+      const kokinaBranches = [];
+      const orbitingBerries = [];
+
+      function createRuscusLeafGeometry() {
+        const shape = new THREE.Shape();
+        shape.moveTo(0, 0);
+        shape.bezierCurveTo(0.28, 0.35, 0.34, 0.95, 0, 1.48);
+        shape.bezierCurveTo(-0.34, 0.95, -0.28, 0.35, 0, 0);
+
+        const extrudeSettings = {
+          steps: 1,
+          depth: 0.025,
+          bevelEnabled: true,
+          bevelThickness: 0.012,
+          bevelSize: 0.015,
+          bevelSegments: 2
+        };
+        const geo = new THREE.ExtrudeGeometry(shape, extrudeSettings);
+        // Gentle 3D arch along leaf blade
+        const pos = geo.attributes.position;
+        for (let i = 0; i < pos.count; i++) {
+          const y = pos.getY(i);
+          const x = pos.getX(i);
+          const z = pos.getZ(i);
+          const bend = Math.sin((y / 1.48) * Math.PI) * 0.14 - Math.abs(x) * 0.12;
+          pos.setZ(i, z + bend);
+        }
+        geo.computeVertexNormals();
+        return geo;
+      }
+
+      function buildHyperRealisticKokina3D() {
+        while (kokinaRoot.children.length > 0) {
+          kokinaRoot.remove(kokinaRoot.children[0]);
+        }
+        kokinaBranches.length = 0;
+        orbitingBerries.length = 0;
+
+        // Physically-based realistic materials
+        const stemMat = new THREE.MeshStandardMaterial({
+          color: 0x1a5926,
+          roughness: 0.52,
+          metalness: 0.05
+        });
+
+        const leafMat = new THREE.MeshPhysicalMaterial({
+          color: 0x1f6e2e,
+          roughness: 0.32,
+          metalness: 0.04,
+          clearcoat: 0.45,
+          clearcoatRoughness: 0.28,
+          side: THREE.DoubleSide
+        });
+
+        // Glossy crimson kokina berry material with realistic clearcoat specular highlight
+        const berryMat = new THREE.MeshPhysicalMaterial({
+          color: 0xd90b28,
+          emissive: 0x2b0007,
+          emissiveIntensity: 0.35,
+          roughness: 0.12,
+          metalness: 0.05,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.08,
+          reflectivity: 1.0
+        });
+
+        // Red satin ribbon material
+        const ribbonMat = new THREE.MeshPhysicalMaterial({
+          color: 0xd60e2b,
+          emissive: 0x260006,
+          emissiveIntensity: 0.25,
+          roughness: 0.28,
+          metalness: 0.14,
+          clearcoat: 0.65,
+          clearcoatRoughness: 0.22,
+          side: THREE.DoubleSide
+        });
+
+        const leafGeo = createRuscusLeafGeometry();
+        const berryGeo = new THREE.SphereGeometry(0.32, 24, 20);
+        const berryTipGeo = new THREE.SphereGeometry(0.065, 10, 8);
+        const berryTipMat = new THREE.MeshStandardMaterial({
+          color: 0x240609,
+          roughness: 0.8
+        });
+
+        function createBerry(radiusScale) {
+          const bGroup = new THREE.Group();
+          const sphere = new THREE.Mesh(berryGeo, berryMat);
+          sphere.scale.setScalar(radiusScale);
+          bGroup.add(sphere);
+
+          // Tiny dark botanical crown spot on top of the berry
+          const crown = new THREE.Mesh(berryTipGeo, berryTipMat);
+          crown.position.set(0, 0.31 * radiusScale, 0);
+          crown.scale.setScalar(radiusScale);
+          bGroup.add(crown);
+          return bGroup;
+        }
+
+        // 7 fanning 3D kokina branches arranged in full 3D depth
+        const branchConfigs = [
+          { rx: 0.05, rz: 0.0, len: 5.2, scale: 1.05 },
+          { rx: 0.18, rz: -0.34, len: 4.8, scale: 0.98 },
+          { rx: -0.15, rz: 0.34, len: 4.8, scale: 0.98 },
+          { rx: 0.24, rz: -0.66, len: 4.2, scale: 0.9 },
+          { rx: -0.22, rz: 0.66, len: 4.2, scale: 0.9 },
+          { rx: -0.28, rz: -0.22, len: 4.5, scale: 0.92 },
+          { rx: 0.28, rz: 0.22, len: 4.5, scale: 0.92 }
+        ];
+
+        const bouquetGroup = new THREE.Group();
+        bouquetGroup.position.y = -0.6;
+        kokinaRoot.add(bouquetGroup);
+
+        branchConfigs.forEach((cfg, idx) => {
+          const branchPivot = new THREE.Group();
+          branchPivot.position.set(0, -1.6, 0);
+          bouquetGroup.add(branchPivot);
+
+          // Curved 3D stem
+          const curve = new THREE.CatmullRomCurve3([
+            new THREE.Vector3(0, -1.8, 0),
+            new THREE.Vector3(Math.sin(idx) * 0.12, 0.4, Math.cos(idx) * 0.1),
+            new THREE.Vector3(Math.sin(idx * 1.7) * 0.18, cfg.len * 0.55, 0.12),
+            new THREE.Vector3(0, cfg.len, 0.05)
+          ]);
+          const tubeGeo = new THREE.TubeGeometry(curve, 18, 0.075, 10, false);
+          const stemMesh = new THREE.Mesh(tubeGeo, stemMat);
+          branchPivot.add(stemMesh);
+
+          // Alternating 3D ruscus leaves along the stem
+          const leafHeights = [0.24, 0.44, 0.64, 0.82];
+          leafHeights.forEach((tVal, lIdx) => {
+            const pt = curve.getPoint(tVal);
+            [-1, 1].forEach((side) => {
+              const leaf = new THREE.Mesh(leafGeo, leafMat);
+              leaf.position.copy(pt);
+              leaf.rotation.z = side * (0.78 + lIdx * 0.06);
+              leaf.rotation.y = side * 0.42 + (idx % 2 === 0 ? 0.2 : -0.2);
+              leaf.rotation.x = 0.22;
+              const lScale = (0.78 - lIdx * 0.08) * cfg.scale;
+              leaf.scale.setScalar(lScale);
+              branchPivot.add(leaf);
+            });
+          });
+
+          // Glossy red kokina berries clustered along upper stem and tip
+          const berryNodes = [
+            { t: 0.99, ox: 0, oz: 0.06, r: 1.05 },
+            { t: 0.92, ox: 0.24, oz: 0.2, r: 0.95 },
+            { t: 0.9, ox: -0.24, oz: 0.16, r: 0.95 },
+            { t: 0.78, ox: 0.28, oz: -0.15, r: 0.88 },
+            { t: 0.75, ox: -0.26, oz: 0.22, r: 0.88 },
+            { t: 0.62, ox: 0.22, oz: 0.18, r: 0.82 },
+            { t: 0.58, ox: -0.22, oz: -0.16, r: 0.82 }
+          ];
+
+          berryNodes.forEach((bn) => {
+            const pos = curve.getPoint(bn.t);
+            const b = createBerry(bn.r * cfg.scale);
+            b.position.set(pos.x + bn.ox, pos.y, pos.z + bn.oz);
+            b.rotation.set(Math.random() * 0.4, Math.random() * Math.PI, Math.random() * 0.4);
+            branchPivot.add(b);
+          });
+
+          kokinaBranches.push({
+            pivot: branchPivot,
+            targetRx: cfg.rx,
+            targetRz: cfg.rz
+          });
+        });
+
+        // Rich central crimson kokina berry cluster
+        const centralCluster = [
+          { x: 0, y: 1.55, z: 0.45, r: 1.22 },
+          { x: -0.45, y: 1.38, z: 0.38, r: 1.1 },
+          { x: 0.45, y: 1.38, z: 0.38, r: 1.1 },
+          { x: -0.26, y: 1.88, z: 0.3, r: 1.05 },
+          { x: 0.26, y: 1.88, z: 0.3, r: 1.05 },
+          { x: 0, y: 1.12, z: 0.52, r: 1.08 },
+          { x: -0.58, y: 1.02, z: 0.15, r: 0.98 },
+          { x: 0.58, y: 1.02, z: 0.15, r: 0.98 },
+          { x: 0, y: 1.52, z: -0.35, r: 1.12 }
+        ];
+
+        centralCluster.forEach((c) => {
+          const b = createBerry(c.r);
+          b.position.set(c.x, c.y, c.z);
+          bouquetGroup.add(b);
+        });
+
+        // 3D Red Satin Ribbon Bow & Flowing Tails
+        const bowGroup = new THREE.Group();
+        bowGroup.position.set(0, -1.25, 0.38);
+        bouquetGroup.add(bowGroup);
+
+        // Ribbon wrap band around stems
+        const bandGeo = new THREE.TorusGeometry(0.42, 0.12, 14, 28);
+        bandGeo.scale(1.15, 0.85, 1.0);
+        const bandMesh = new THREE.Mesh(bandGeo, ribbonMat);
+        bandMesh.rotation.x = Math.PI * 0.48;
+        bowGroup.add(bandMesh);
+
+        // Left & right sculpted 3D satin bow loops
+        [-1, 1].forEach((side) => {
+          const loopCurve = new THREE.CatmullRomCurve3([
+            new THREE.Vector3(0, 0, 0.08),
+            new THREE.Vector3(side * 0.85, 0.48, 0.24),
+            new THREE.Vector3(side * 1.45, 0.08, 0.12),
+            new THREE.Vector3(side * 0.82, -0.38, 0.18),
+            new THREE.Vector3(0, 0, 0.06)
+          ]);
+          const loopGeo = new THREE.TubeGeometry(loopCurve, 26, 0.22, 12, false);
+          loopGeo.scale(1, 1, 0.32);
+          const loopMesh = new THREE.Mesh(loopGeo, ribbonMat);
+          bowGroup.add(loopMesh);
+
+          // Flowing 3D satin ribbon tail
+          const tailCurve = new THREE.CatmullRomCurve3([
+            new THREE.Vector3(side * 0.14, -0.08, 0.12),
+            new THREE.Vector3(side * 0.58, -0.95, 0.28),
+            new THREE.Vector3(side * 0.92, -1.85, 0.08),
+            new THREE.Vector3(side * 1.15, -2.55, 0.22)
+          ]);
+          const tailGeo = new THREE.TubeGeometry(tailCurve, 22, 0.17, 10, false);
+          tailGeo.scale(1, 1, 0.22);
+          const tailMesh = new THREE.Mesh(tailGeo, ribbonMat);
+          bowGroup.add(tailMesh);
+        });
+
+        // Center satin knot
+        const knotGeo = new THREE.SphereGeometry(0.26, 18, 16);
+        knotGeo.scale(1.1, 0.95, 0.72);
+        const knotMesh = new THREE.Mesh(knotGeo, ribbonMat);
+        knotMesh.position.z = 0.22;
+        bowGroup.add(knotMesh);
+
+        // Floating 3D glossy red berries orbiting around the kokina bouquet
+        for (let i = 0; i < 24; i++) {
+          const ob = createBerry(0.38 + Math.random() * 0.32);
+          const angle = (i / 24) * Math.PI * 2 + Math.random() * 0.3;
+          const radius = 3.2 + Math.random() * 3.4;
+          const yOff = -2.2 + Math.random() * 5.2;
+          const zOff = (Math.random() - 0.5) * 4.5;
+
+          ob.position.set(Math.cos(angle) * radius, yOff, zOff);
+          kokinaRoot.add(ob);
+          orbitingBerries.push({
+            mesh: ob,
+            angle,
+            radius,
+            baseY: yOff,
+            baseZ: zOff,
+            speed: (0.25 + Math.random() * 0.35) * (i % 2 === 0 ? 1 : -1),
+            bobPhase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      function updateAndRenderKokina3D(elapsed, bloomProgress) {
+        kokinaRoot.visible = true;
+        const clamped = Math.max(0, Math.min(1, bloomProgress));
+        const eased = 1 - Math.pow(1 - clamped, 3);
+
+        // Smooth 3D emergence from deep center + gentle breathing & 3D showcase rotation
+        const scaleVal = (0.04 + eased * 0.96) * (1 + Math.sin(elapsed * 2.2) * 0.018);
+        kokinaRoot.scale.setScalar(scaleVal);
+        kokinaRoot.position.z = -12 * (1 - eased);
+        kokinaRoot.rotation.y = Math.sin(elapsed * 0.85) * 0.34 + userYaw;
+        kokinaRoot.rotation.x = Math.cos(elapsed * 0.65) * 0.08 + userPitch;
+
+        // Fanning branches open smoothly in 3D space
+        for (let i = 0; i < kokinaBranches.length; i++) {
+          const br = kokinaBranches[i];
+          const openFactor = 0.25 + eased * 0.75;
+          br.pivot.rotation.x = br.targetRx * openFactor;
+          br.pivot.rotation.z = br.targetRz * openFactor;
+        }
+
+        // Orbiting 3D berries float gracefully around the bouquet
+        for (let i = 0; i < orbitingBerries.length; i++) {
+          const ob = orbitingBerries[i];
+          const a = ob.angle + elapsed * ob.speed;
+          const r = ob.radius * eased;
+          ob.mesh.position.x = Math.cos(a) * r;
+          ob.mesh.position.z = Math.sin(a) * r * 0.75 + ob.baseZ * 0.3;
+          ob.mesh.position.y = ob.baseY * eased + Math.sin(elapsed * 1.8 + ob.bobPhase) * 0.28;
+          ob.mesh.rotation.y += 0.02;
+          ob.mesh.scale.setScalar(eased);
+        }
+      }
+
+      // =========================================================================
+      // 4. ANIMATION TIMELINE & CYCLE MANAGEMENT
+      // =========================================================================
+      // Stages: 'FILLING' -> 'BEATING' -> 'RECEDING' -> 'KOKINA_BLOOM'
+      let stage = "FILLING";
+      let stageStartTime = performance.now();
+      let visibleCount = 0;
+      let lastStepTime = performance.now();
+      let lastFrameTime = performance.now();
+
+      function resetCycle(now) {
+        for (let i = 0; i < heartItems.length; i++) {
+          const it = heartItems[i];
+          it.alpha = i === 0 ? 1 : 0;
+          it.mat.opacity = it.alpha;
+          it.mesh.position.copy(it.basePos);
+          it.mesh.scale.setScalar(1);
+        }
+        heartGroup.visible = true;
+        heartGroup.scale.setScalar(1);
+        kokinaRoot.visible = false;
+        visibleCount = 1;
+        lastStepTime = now;
+        stage = "FILLING";
+        stageStartTime = now;
+      }
+
+      function onResize() {
+        const w = window.innerWidth || 390;
+        const h = window.innerHeight || 844;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(w, h);
+        buildDense3DHeart();
+        resetCycle(performance.now());
+      }
+
+      window.addEventListener("resize", onResize);
+
+      // =========================================================================
+      // 5. AUDIO & FALLBACK HEARTBEAT SYNTHESIZER
+      // =========================================================================
+      function triggerLoveYouPulse() {
+        if (!audioCtx || !musicEnabled || usingCustomAudio) return;
+        const now = audioCtx.currentTime;
+
+        const bass = audioCtx.createOscillator();
+        const bassGain = audioCtx.createGain();
+        bass.type = "triangle";
+        bass.frequency.setValueAtTime(58, now);
+        bass.frequency.exponentialRampToValueAtTime(38, now + 0.35);
+
+        bassGain.gain.setValueAtTime(0.001, now);
+        bassGain.gain.linearRampToValueAtTime(0.16, now + 0.03);
+        bassGain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+
+        bass.connect(bassGain);
+        bassGain.connect(audioCtx.destination);
+        bass.start(now);
+        bass.stop(now + 0.44);
+
+        const syllables = [
+          { offset: 0.05, freq: 290, endFreq: 245, dur: 0.14 },
+          { offset: 0.22, freq: 340, endFreq: 270, dur: 0.16 }
+        ];
+
+        syllables.forEach((s) => {
+          const osc = audioCtx.createOscillator();
+          const filter = audioCtx.createBiquadFilter();
+          const gain = audioCtx.createGain();
+
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(s.freq, now + s.offset);
+          osc.frequency.exponentialRampToValueAtTime(s.endFreq, now + s.offset + s.dur);
+
+          filter.type = "bandpass";
+          filter.frequency.setValueAtTime(680, now + s.offset);
+          filter.Q.setValueAtTime(4.5, now + s.offset);
+
+          gain.gain.setValueAtTime(0.001, now + s.offset);
+          gain.gain.linearRampToValueAtTime(0.055, now + s.offset + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + s.offset + s.dur);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now + s.offset);
+          osc.stop(now + s.offset + s.dur + 0.02);
+        });
+      }
+
+      function startFallbackBeat() {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        if (!audioCtx) {
+          audioCtx = new AudioContext();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        if (!synthTimer) {
+          triggerLoveYouPulse();
+          synthTimer = setInterval(triggerLoveYouPulse, 520);
+        }
+      }
+
+      function stopFallbackBeat() {
+        if (synthTimer) {
+          clearInterval(synthTimer);
+          synthTimer = null;
+        }
+        if (audioCtx && audioCtx.state === "running") {
+          audioCtx.suspend();
+        }
+      }
+
+      // Start the uploaded song from the 9th second.
+      // Metadata is preloaded so the start position is set as soon as possible.
+      function seekSongStart() {
+        if (Number.isFinite(audioEl.duration) && audioEl.duration > 9) {
+          try { audioEl.currentTime = 9; } catch (_) {}
+        }
+      }
+
+      audioEl.addEventListener("loadedmetadata", seekSongStart);
+      audioEl.addEventListener("canplay", () => {
+        if (musicEnabled && audioEl.currentTime < 9) seekSongStart();
+      });
+
+      async function tryPlayMusic() {
+        musicEnabled = true;
+        musicBtn.textContent = "⏳ Müzik yükleniyor…";
+        try {
+          // Call play directly from the user's click path to satisfy browser autoplay rules.
+          const playPromise = audioEl.play();
+          if (audioEl.readyState >= 1) seekSongStart();
+          await playPromise;
+          // If metadata arrived just after playback began, jump to the requested start.
+          if (audioEl.currentTime < 9 && Number.isFinite(audioEl.duration) && audioEl.duration > 9) {
+            audioEl.currentTime = 9;
+          }
+          usingCustomAudio = true;
+          stopFallbackBeat();
+          musicBtn.textContent = "Ⅱ Müziği Durdur";
+          showToast("Müzik başladı: 9. saniyeden itibaren");
+        } catch (e) {
+          usingCustomAudio = false;
+          musicEnabled = false;
+          musicBtn.textContent = "▶ Müziği Başlat";
+          showToast("Müzik açılamadı. Sayfayı yenileyip tekrar deneyin.");
+          console.error("Audio playback failed:", e);
+        }
+      }
+
+      pickBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        mediaPicker.click();
+      });
+
+      mediaPicker.addEventListener("change", async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        audioEl.src = URL.createObjectURL(file);
+        audioEl.load();
+        showToast("Seçilen müzik yükleniyor…");
+        await tryPlayMusic();
+      });
+
+      musicBtn.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        if (audioEl.paused) {
+          await tryPlayMusic();
+        } else {
+          musicEnabled = false;
+          audioEl.pause();
+          stopFallbackBeat();
+          musicBtn.textContent = "▶ Müziği Başlat";
+          showToast("Müzik durduruldu");
+        }
+      });
+
+      // =========================================================================
+      // 6. MAIN 60FPS 3D RENDER LOOP
+      // =========================================================================
+      function animate(now) {
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastFrameTime) / 1000));
+        lastFrameTime = now;
+        const elapsed = now * 0.001;
+
+        // Smooth camera damping & subtle cinematic floating motion
+        userYaw += (targetYaw - userYaw) * 0.08;
+        userPitch += (targetPitch - userPitch) * 0.08;
+
+        const targetCamZ = stage === "KOKINA_BLOOM" ? 21.5 : 26.0;
+        camera.position.z += (targetCamZ - camera.position.z) * 0.035;
+        camera.position.x = Math.sin(elapsed * 0.35) * 0.45 + userYaw * 6;
+        camera.position.y = Math.cos(elapsed * 0.28) * 0.3 - userPitch * 5;
+        camera.lookAt(0, 0, 0);
+
+        // Always update 3D falling white daisies in background depth
+        updateDaisies3D(elapsed, dt);
+
+        // Stage timeline transitions
+        if (stage === "FILLING") {
+          if (visibleCount < heartItems.length && now - lastStepTime > 45) {
+            visibleCount += 2;
+            if (visibleCount > heartItems.length) visibleCount = heartItems.length;
+            lastStepTime = now;
+          }
+          if (visibleCount >= heartItems.length) {
+            stage = "BEATING";
+            stageStartTime = now;
+          }
+        } else if (stage === "BEATING") {
+          if (now - stageStartTime > 3600) {
+            stage = "RECEDING";
+            stageStartTime = now;
+          }
+        } else if (stage === "RECEDING") {
+          if (now - stageStartTime > 2400) {
+            stage = "KOKINA_BLOOM";
+            stageStartTime = now;
+            heartGroup.visible = false;
+          }
+        } else if (stage === "KOKINA_BLOOM") {
+          if (now - stageStartTime > 6800) {
+            resetCycle(now);
+          }
+        }
+
+        // Update 3D Heart items
+        if (stage !== "KOKINA_BLOOM") {
+          const beatScale = stage === "BEATING" ? 1 + Math.sin(elapsed * 4.4) * 0.028 : 1;
+          heartGroup.scale.setScalar(beatScale);
+          heartGroup.rotation.y = Math.sin(elapsed * 0.7) * 0.09 + userYaw * 0.45;
+          heartGroup.rotation.x = Math.cos(elapsed * 0.55) * 0.04 + userPitch * 0.35;
+
+          const recedeT = stage === "RECEDING" ? Math.min(1, (now - stageStartTime) / 2400) : 0;
+
+          for (let i = 0; i < visibleCount; i++) {
+            const it = heartItems[i];
+            if (stage === "FILLING" || stage === "BEATING") {
+              it.alpha = Math.min(1, it.alpha + 0.16);
+              it.mat.opacity = it.alpha;
+            } else if (stage === "RECEDING") {
+              const localT = Math.max(0, Math.min(1, (recedeT - it.recedeDelay * 0.55) / 0.65));
+              const easeBack = localT * localT;
+              const s = Math.max(0.02, 1 - easeBack * 0.94);
+              it.mesh.scale.setScalar(s);
+              it.mesh.position.z = it.basePos.z + it.recedeZ * easeBack;
+              it.mesh.position.x = it.basePos.x * (1 - easeBack * 0.65);
+              it.mesh.position.y = it.basePos.y * (1 - easeBack * 0.65);
+              it.mat.opacity = Math.max(0, 1 - easeBack * 1.18);
+            }
+          }
+        }
+
+        // Update 3D Kokina Bouquet finale
+        if (stage === "RECEDING") {
+          const recedeT = (now - stageStartTime) / 2400;
+          if (recedeT > 0.42) {
+            updateAndRenderKokina3D(elapsed, (recedeT - 0.42) * 0.55);
+          } else {
+            kokinaRoot.visible = false;
+          }
+        } else if (stage === "KOKINA_BLOOM") {
+          const bloomT = Math.min(1, 0.32 + ((now - stageStartTime) / 1450) * 0.68);
+          updateAndRenderKokina3D(elapsed, bloomT);
+        }
+
+        renderer.render(scene, camera);
+        requestAnimationFrame(animate);
+      }
+
+      // Initialize everything immediately on load
+      window.onload = function () {
+        initDaisies3D();
+        buildDense3DHeart();
+        buildHyperRealisticKokina3D();
+        lastFrameTime = performance.now();
+        stageStartTime = lastFrameTime;
+        requestAnimationFrame(animate);
+      };
+    })();
+  </script>
 </body>
 </html>
